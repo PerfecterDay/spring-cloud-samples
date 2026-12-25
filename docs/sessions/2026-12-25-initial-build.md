@@ -2,6 +2,7 @@
 
 - 日期: 2026-12-25
 - 参与: 用户 + AI(Cosmos)
+- 相关 commit: `ffb6dda`(feat: 应用代码), `4f5db89`(docs: 文档体系)
 - 相关 ADR: 0001, 0002, 0003
 
 ## 需求 / 意图
@@ -47,4 +48,3 @@
 
 - 生产环境建议把 LoadBalancer 缓存换成 Caffeine(当前为默认缓存,有 WARN 提示)。
 - 若需本机(非 Docker)起多实例,记得为每个进程传不同 `SERVER_PORT`/`INSTANCE_ID`。
-- commit hash 待本次提交后回填。
