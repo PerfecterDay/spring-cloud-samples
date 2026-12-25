@@ -12,3 +12,11 @@
 
 - Add documentation and version-tracking system
 - *(session)* Backfill commit hashes into 2026-12-25 session log
+
+### ⚙️ Miscellaneous Tasks
+
+- Integrate git-cliff for automated changelog
+
+### 🔧 Build & Dependencies
+
+- Upgrade to Spring Boot 4.0 and Spring Cloud 2025.1

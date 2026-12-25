@@ -40,4 +40,4 @@
 
 ## 遗留 / 后续
 
-- commit hash 待本次提交后回填。
+- 相关 commit: `9cbae8b`(build: Boot 4 升级)。
