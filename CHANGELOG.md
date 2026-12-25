@@ -12,6 +12,7 @@
 
 - Add documentation and version-tracking system
 - *(session)* Backfill commit hashes into 2026-12-25 session log
+- Regenerate changelog and backfill Boot 4 session hash
 
 ### ⚙️ Miscellaneous Tasks
 
