@@ -1,0 +1,29 @@
+server:
+  port: ${SERVER_PORT:7070}
+
+spring:
+  application:
+    name: order-gateway
+  cloud:
+    consul:
+      host: ${CONSUL_HOST:localhost}
+      port: ${CONSUL_PORT:8500}
+      discovery:
+        prefer-ip-address: true
+        instance-id: ${spring.application.name}-${INSTANCE_ID:${server.port}}
+        health-check-path: /actuator/health
+        health-check-interval: 10s
+    loadbalancer:
+      # Refresh the cached service instance list quickly so newly started
+      # order-svc instances join the round-robin rotation without a long delay.
+      cache:
+        ttl: 5s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always

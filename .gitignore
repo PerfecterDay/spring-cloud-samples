@@ -1,0 +1,33 @@
+# --- Build output ---
+target/
+build/
+*.class
+
+# --- Maven wrapper (keep wrapper scripts, ignore downloaded jar if present) ---
+.mvn/.gradle-enterprise/
+.mvn/.develocity/
+
+# --- IDE ---
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- Logs & temp ---
+*.log
+*.pid
+*.tmp
+
+# --- Local env / secrets (never commit) ---
+.env
+.env.local
+*.local.yml
