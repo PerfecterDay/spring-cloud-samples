@@ -48,7 +48,7 @@ services:
       CONSUL_PORT: 8500
       SERVER_PORT: 8080
       # The gateway prefers order-svc instances in this zone, round-robin within it.
-      LB_ZONE: zone1
+      LB_ZONE: zone2
     ports:
       - "18080:8080"
     depends_on:

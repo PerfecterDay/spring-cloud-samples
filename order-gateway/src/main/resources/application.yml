@@ -18,7 +18,7 @@ spring:
       # order-svc instances whose `zone` metadata equals this value; if unset or no
       # in-zone instance exists, it falls back to all instances. Consul discovery does
       # not set this automatically, so it must be configured here.
-      zone: ${LB_ZONE:zone1}
+      zone: ${LB_ZONE:zone2}
       # Refresh the cached service instance list quickly so newly started
       # order-svc instances join the rotation without a long delay.
       cache:
