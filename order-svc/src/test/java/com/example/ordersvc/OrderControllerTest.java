@@ -11,7 +11,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(OrderController.class)
-@TestPropertySource(properties = "INSTANCE_ID=test-instance")
+@TestPropertySource(properties = {
+        "INSTANCE_ID=test-instance",
+        "spring.cloud.consul.discovery.metadata.zone=zone1"
+})
 class OrderControllerTest {
 
     @Autowired
@@ -24,6 +27,7 @@ class OrderControllerTest {
                 .andExpect(jsonPath("$.orderId").value("42"))
                 .andExpect(jsonPath("$.status").value("CONFIRMED"))
                 .andExpect(jsonPath("$.servedBy").value("test-instance"))
+                .andExpect(jsonPath("$.zone").value("zone1"))
                 .andExpect(jsonPath("$.servedCount").value(1));
     }
 }

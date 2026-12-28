@@ -13,6 +13,11 @@ spring:
         instance-id: ${spring.application.name}-${INSTANCE_ID:${HOSTNAME:${server.port}}}
         health-check-path: /actuator/health
         health-check-interval: 10s
+        # Advertise this instance's zone as Consul metadata. The gateway's
+        # ZonePreferenceServiceInstanceListSupplier reads the `zone` metadata key
+        # to prefer instances in its own zone.
+        metadata:
+          zone: ${ZONE:zone1}
 
 management:
   endpoints:

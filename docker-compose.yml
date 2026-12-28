@@ -5,7 +5,8 @@ services:
     ports:
       - "8500:8500"
 
-  order-svc:
+  # order-svc instances in zone1 (the gateway's preferred zone).
+  order-svc-zone1:
     build:
       context: .
       dockerfile: order-svc/Dockerfile
@@ -13,12 +14,28 @@ services:
       CONSUL_HOST: consul
       CONSUL_PORT: 8500
       SERVER_PORT: 8081
+      ZONE: zone1
     depends_on:
       - consul
-    # Run several identical instances to demonstrate round-robin load balancing.
-    # Each container gets a unique hostname, used as its Consul instance-id.
     deploy:
-      replicas: 3
+      replicas: 2
+    expose:
+      - "8081"
+
+  # order-svc instances in zone2 (should NOT receive traffic while zone1 is healthy).
+  order-svc-zone2:
+    build:
+      context: .
+      dockerfile: order-svc/Dockerfile
+    environment:
+      CONSUL_HOST: consul
+      CONSUL_PORT: 8500
+      SERVER_PORT: 8081
+      ZONE: zone2
+    depends_on:
+      - consul
+    deploy:
+      replicas: 2
     expose:
       - "8081"
 
@@ -30,8 +47,11 @@ services:
       CONSUL_HOST: consul
       CONSUL_PORT: 8500
       SERVER_PORT: 8080
+      # The gateway prefers order-svc instances in this zone, round-robin within it.
+      LB_ZONE: zone1
     ports:
       - "18080:8080"
     depends_on:
       - consul
-      - order-svc
+      - order-svc-zone1
+      - order-svc-zone2

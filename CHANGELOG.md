@@ -7,6 +7,7 @@
 ### 🚀 Features
 
 - Order-svc + order-gateway with consul discovery and round-robin LB
+- *(gateway)* Zone-preference load balancing over round-robin
 
 ### 📚 Documentation
 
@@ -17,6 +18,7 @@
 ### ⚙️ Miscellaneous Tasks
 
 - Integrate git-cliff for automated changelog
+- Track project skills and refresh changelog
 
 ### 🔧 Build & Dependencies
 
