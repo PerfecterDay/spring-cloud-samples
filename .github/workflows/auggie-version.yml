@@ -1,0 +1,23 @@
+# Auggie CLI version check
+# Installs the Auggie CLI and prints its version and help output.
+
+name: Auggie Version
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  auggie-version:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check Auggie CLI
+        run: |
+          npm install -g @augmentcode/auggie
+          auggie --version
+          auggie --help
